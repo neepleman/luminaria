@@ -87,6 +87,10 @@ def footprint():
 {chr(10).join(ret("F.CrtYd", 0.05, 0.5))}
 {chr(10).join(ret("F.Fab", 0.1))}
 {chr(10).join(s)}
+  (model "${{KICAD7_3DMODEL_DIR}}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x19_P2.54mm_Vertical.wrl"
+    (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${{KICAD7_3DMODEL_DIR}}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x19_P2.54mm_Vertical.wrl"
+    (offset (xyz {ESPACAMENTO} 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )
 '''
 

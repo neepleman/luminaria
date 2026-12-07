@@ -22,7 +22,8 @@ FP_TO92 = "Package_TO_SOT_THT:TO-92_Inline_Wide"
 FP_TO220 = "Package_TO_SOT_THT:TO-220-3_Vertical"
 FP_D = "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
 FP_SW = "Button_Switch_THT:SW_PUSH_6mm"
-FP_FUSE = "Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal"
+FP_FUSE = "Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open"
+FP_D_POT = "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
 FP_BUZZER = "Buzzer_Beeper:Buzzer_12x9.5RM7.6"
 
 
@@ -62,7 +63,7 @@ def BARRA(ref, val, x, y, *nets):
 POWER_NETS = {"GND", "+12V", "+3V3"}
 
 # Pinagem do cabo entre a base e a IHM (igual nas duas placas)
-CABO = ("+3V3", "GND", "PWM_Q", "PWM_F", "VBAT_SENSE", "USB_DET", "SOLAR_DET", "GND")
+CABO = ("+3V3", "USB_DET", "SOLAR_DET", "VBAT_SENSE", "PWM_Q", "PWM_F", "GND", "GND")
 
 
 # ---------------------------------------------------------------- BASE --
@@ -96,27 +97,30 @@ BASE = dict(
             BORNE("J1", "BMS_P", 40.64, 195.58, "VBAT_BMS", "GND"),
             C("F1", "Device:Fuse", "5A retardo 5x20", FP_FUSE, 63.5, 195.58,
               {"1": "VBAT_BMS", "2": "VBAT_F"}),
-            BORNE("J2", "CARREGADOR", 88.9, 195.58, "VBAT_F", "GND"),
-            BORNE("J3", "CHAVE_GERAL", 111.76, 195.58, "VBAT_F", "VBAT_SW"),
+            # Carregadores: XL4005 CC/CV (solar e USB-C PD), OU por diodo Schottky
+            BORNE("J10", "CARGA_SOLAR", 40.64, 271.78, "SOLAR_CHG", "GND"),
+            C("D2", "Device:D_Schottky", "SR560", FP_D_POT, 63.5, 266.7, {"1": "VBAT_F", "2": "SOLAR_CHG"}),
+            BORNE("J11", "CARGA_USB", 96.52, 271.78, "USB_CHG", "GND"),
+            C("D3", "Device:D_Schottky", "SR560", FP_D_POT, 119.38, 266.7, {"1": "VBAT_F", "2": "USB_CHG"}),
+            BORNE("J3", "CHAVE_GERAL", 111.76, 195.58, "VBAT_SW", "VBAT_F"),
             BORNE("J4", "XL4016_IN", 134.62, 195.58, "VBAT_SW", "GND"),
             # 12 V dos LEDs e 3,3 V do ESP32
-            BORNE("J5", "XL4016_OUT", 40.64, 233.68, "+12V", "GND"),
+            BORNE("J5", "XL4016_OUT", 40.64, 233.68, "GND", "+12V"),
             C("C1", "Device:C_Polarized", "470u 25V", FP_CP10, 60.96, 233.68, {"1": "+12V", "2": "GND"}),
-            BORNE("J6", "STEPDOWN_3V3", 88.9, 233.68, "VBAT_SW", "GND", "+3V3", "GND"),
+            BORNE("J6", "STEPDOWN_3V3", 88.9, 233.68, "GND", "GND", "+3V3", "VBAT_SW"),
             # Divisor da bateria: 16,8 V -> 2,19 V, ~15 uA, so com a chave ligada
             R("R13", "1M", 170.18, 233.68, "VBAT_SW", "VBAT_SENSE"),
             R("R14", "150k", 182.88, 233.68, "VBAT_SENSE", "GND"),
             CAP("C2", "100n", 195.58, 233.68, "VBAT_SENSE"),
             # Deteccao de carregador (24 V -> 2,18 V)
-            BORNE("J7", "DETECCAO", 228.6, 76.2, "USB_IN", "SOLAR_IN", "GND"),
-            R("R15", "100k", 254.0, 76.2, "USB_IN", "USB_DET"),
+            R("R15", "100k", 254.0, 76.2, "USB_CHG", "USB_DET"),
             R("R16", "10k", 266.7, 76.2, "USB_DET", "GND"),
             CAP("C3", "100n", 279.4, 76.2, "USB_DET"),
-            R("R17", "100k", 254.0, 111.76, "SOLAR_IN", "SOLAR_DET"),
+            R("R17", "100k", 254.0, 111.76, "SOLAR_CHG", "SOLAR_DET"),
             R("R18", "10k", 266.7, 111.76, "SOLAR_DET", "GND"),
             CAP("C4", "100n", 279.4, 111.76, "SOLAR_DET"),
             # Saidas
-            BORNE("J8", "FITA_CCT", 228.6, 142.24, "+12V", "LED_Q-", "LED_F-"),
+            BORNE("J8", "FITA_CCT", 228.6, 142.24, "+12V", "LED_F-", "LED_Q-"),
             BORNE("J9", "CABO_IHM", 292.1, 147.32, *CABO),
         ]
     ),
@@ -128,14 +132,16 @@ BASE = dict(
         (25.4, 66.04, 2, "Canal QUENTE"),
         (25.4, 116.84, 2, "Canal FRIO"),
         (25.4, 170.18, 2.5, "BATERIA, FUSIVEL E CHAVE GERAL"),
-        (25.4, 175.26, 1.5, "Carregador liga antes da chave: carrega com a luminaria desligada"),
+        (25.4, 175.26, 1.5, "Carregadores ligam antes da chave: carrega com a luminaria desligada"),
+        (25.4, 254.0, 2.5, "CARREGADORES (XL4005 CC/CV)"),
+        (25.4, 259.08, 1.5, "Ajustar cada XL4005 em 16,8 V (sem carga) e no maximo 3 A. D2/D3 impedem a bateria de voltar para o modulo e o painel"),
         (25.4, 213.36, 2.5, "12 V DOS LEDs E 3,3 V DO ESP32"),
-        (25.4, 218.44, 1.5, "J6: step-down (ex. MP1584) ajustado em 3,30 V ANTES de ligar o cabo da IHM"),
+        (25.4, 218.44, 1.5, "J6: step-down XL4005 ajustado em 3,30 V ANTES de ligar o cabo da IHM"),
         (165.1, 213.36, 2.5, "LEITURA DA BATERIA"),
         (165.1, 218.44, 1.5, "Depois da chave geral: 0 A desligada, ~15 uA ligada"),
         (215.9, 45.72, 2.5, "DETECCAO DE CARREGADOR"),
-        (215.9, 50.8, 1.5, "USB-C e painel solar ate 24 V -> ate 2,2 V no ADC1"),
-        (215.9, 55.88, 1.5, "Vale para carregador/controlador com negativo comum (confirmar)"),
+        (215.9, 50.8, 1.5, "Le a saida de cada XL4005 (antes do diodo): 16,8 V -> 1,53 V no ADC1"),
+        (215.9, 55.88, 1.5, "Tensao presente = aquela fonte esta ligada e carregando"),
         (271.78, 170.18, 1.5, "J9 -> cabo para a IHM (mesma pinagem nas duas placas)"),
     ],
 )
@@ -143,15 +149,16 @@ BASE = dict(
 
 # ----------------------------------------------------------------- IHM --
 ESP = {
-    # Lado esquerdo (pinos 1-19, antena para cima)
-    "1": "+3V3", "2": None, "3": "USB_DET_ADC", "4": "SOLAR_DET_ADC", "5": "LDR_ADC",
-    "6": "VBAT_ADC", "7": "ENC_A", "8": "ENC_B", "9": "PWM_Q", "10": "PWM_F",
-    "11": "ENC_SW", "12": "IO14", "13": None, "14": "GND", "15": "BTN_MAX",
+    # Lado esquerdo (pinos 1-19, antena para cima). Ordem escolhida para casar com o cabo
+    # e o encoder sem cruzar trilhas na face simples.
+    "1": "+3V3", "2": None, "3": "USB_DET_ADC", "4": "SOLAR_DET_ADC", "5": "VBAT_ADC",
+    "6": "LDR_ADC", "7": "PWM_Q", "8": "PWM_F", "9": "ENC_A", "10": "ENC_B",
+    "11": "ENC_SW", "12": None, "13": None, "14": "GND", "15": "BTN_MAX",
     "16": None, "17": None, "18": None, "19": None,  # 5V nao usado: alimentacao entra em 3V3
-    # Lado direito (pinos 20-38)
-    "20": "GND", "21": "TFT_MOSI", "22": "TFT_RES", "23": None, "24": None,
-    "25": "TFT_DC", "26": "GND", "27": "TFT_BLK", "28": "TFT_SCK", "29": "IO5",
-    "30": "TOUCH_DOWN", "31": "TOUCH_UP", "32": "BUZZER", "33": None, "34": None,
+    # Lado direito (pinos 20-38). GND_D = GND do lado direito, unido ao GND pelo proprio DevKit.
+    "20": "GND_D", "21": "TFT_SCK", "22": "TFT_MOSI", "23": None, "24": None,
+    "25": "TFT_RES", "26": "GND_D", "27": "TFT_DC", "28": "TFT_BLK", "29": None,
+    "30": "TOUCH_UP", "31": "TOUCH_DOWN", "32": "BUZZER", "33": None, "34": None,
     "35": None, "36": None, "37": None, "38": None,
 }
 
@@ -162,33 +169,32 @@ IHM = dict(
         C("U1", "luminaria:ESP32_DevKitC_38", "ESP32-DevKitC-38 (WROOM-32, CP2102)",
           "luminaria:ESP32_DevKitC_38_P25.4mm", 127.0, 116.84, ESP),
         BORNE("J1", "CABO_BASE", 50.8, 101.6, *CABO),
-        C("C1", "Device:C_Polarized", "100u 10V", FP_CP8, 50.8, 165.1, {"1": "+3V3", "2": "GND"}),
-        CAP("C2", "100n", 63.5, 165.1, "+3V3"),
+        C("C1", "Device:C_Polarized", "100u 10V", FP_CP8, 50.8, 165.1, {"1": "+3V3", "2": "GND_D"}),
+        CAP("C2", "100n", 63.5, 165.1, "+3V3", "GND_D"),
         # Entradas analogicas vindas do cabo (resistor serie de protecao)
         R("R1", "1k", 30.48, 213.36, "VBAT_SENSE", "VBAT_ADC"),
-        CAP("C3", "100n", 43.18, 213.36, "VBAT_ADC"),
+        CAP("C3", "100n", 43.18, 213.36, "VBAT_ADC", "GND_D"),
         R("R2", "1k", 58.42, 213.36, "USB_DET", "USB_DET_ADC"),
         R("R3", "1k", 71.12, 213.36, "SOLAR_DET", "SOLAR_DET_ADC"),
         # LDR (fora da placa) + resistor fixo
         BARRA("J8", "LDR", 96.52, 213.36, "+3V3", "LDR_ADC"),
-        R("R4", "10k", 109.22, 213.36, "LDR_ADC", "GND"),
-        CAP("C4", "100n", 121.92, 213.36, "LDR_ADC"),
+        R("R4", "10k", 109.22, 213.36, "LDR_ADC", "GND_D"),
+        CAP("C4", "100n", 121.92, 213.36, "LDR_ADC", "GND_D"),
         # Buzzer (ativo ou passivo) com transistor
-        C("BZ1", "Device:Buzzer", "Buzzer 3V3", FP_BUZZER, 157.48, 198.12, {"1": "+3V3", "2": "BZ_N"}),
+        C("BZ1", "Device:Buzzer", "Buzzer passivo", FP_BUZZER, 157.48, 198.12, {"1": "+3V3", "2": "BZ_N"}),
         C("D1", "Device:D", "1N4007", FP_D, 175.26, 190.5, {"1": "+3V3", "2": "BZ_N"}),
         R("R5", "1k", 190.5, 215.9, "BUZZER", "BZ_B"),
-        R("R6", "10k", 203.2, 215.9, "BZ_B", "GND"),
-        C("Q1", "Device:Q_NPN_CBE", "BC547", FP_TO92, 218.44, 210.82, {"1": "BZ_N", "2": "BZ_B", "3": "GND"}),
+        R("R6", "10k", 203.2, 215.9, "BZ_B", "GND_D"),
+        C("Q1", "Device:Q_NPN_CBE", "BC547", FP_TO92, 218.44, 210.82, {"1": "BZ_N", "2": "BZ_B", "3": "GND_D"}),
         # Perifericos
         BARRA("J2", "TFT_ST7789_240x240", 203.2, 71.12,
-              "GND", "+3V3", "TFT_SCK", "TFT_MOSI", "TFT_RES", "TFT_DC", "TFT_BLK"),
+              "GND_D", "+3V3", "TFT_SCK", "TFT_MOSI", "TFT_RES", "TFT_DC", "TFT_BLK"),
         BARRA("J3", "KY-040", 203.2, 104.14, "ENC_A", "ENC_B", "ENC_SW", "+3V3", "GND"),
-        BARRA("J4", "TOUCH_MAIS", 203.2, 129.54, "GND", "TOUCH_UP", "+3V3"),
-        BARRA("J5", "TOUCH_MENOS", 203.2, 149.86, "GND", "TOUCH_DOWN", "+3V3"),
+        BARRA("J4", "TOUCH_MAIS", 203.2, 129.54, "GND_D", "TOUCH_UP", "+3V3"),
+        BARRA("J5", "TOUCH_MENOS", 203.2, 149.86, "GND_D", "TOUCH_DOWN", "+3V3"),
         C("SW1", "Switch:SW_Push", "BTN_MAX (interno)", FP_SW, 254.0, 66.04, {"1": "BTN_MAX", "2": "GND"}),
-        BARRA("J7", "EXPANSAO", 254.0, 96.52, "+3V3", "IO14", "IO5", "GND"),
     ],
-    flags=[("GND", 88.9, 165.1)],
+    flags=[("GND", 88.9, 165.1), ("GND_D", 101.6, 165.1)],
     notes=[
         (25.4, 45.72, 2.5, "IHM - ESP32 DevKitC 38 pinos em barra femea"),
         (25.4, 50.8, 1.5, "Fileiras a 25,4 mm. Alimentacao entra direto no pino 3V3 (pino 5V livre)"),
@@ -201,11 +207,10 @@ IHM = dict(
         (147.32, 182.88, 1.5, "Silencioso no boot (R6). D1 protege o BC547"),
         (190.5, 45.72, 2.5, "PERIFERICOS (todos em 3,3 V)"),
         (190.5, 50.8, 1.5, "Ordem dos pinos olhando o modulo de frente"),
-        (241.3, 124.46, 1.5, "TFT: SPI nativo (VSPI) SCK=18 MOSI=23, sem CS"),
-        (241.3, 129.54, 1.5, "TFT_BLK no GPIO19 com PWM: apagar/dimerizar a tela"),
+        (241.3, 124.46, 1.5, "TFT: SPI pela matriz de GPIO (SCK=23 MOSI=22), sem CS"),
+        (241.3, 129.54, 1.5, "TFT_BLK no GPIO18 com PWM. GND_D = GND (unido dentro do DevKit)"),
         (241.3, 134.62, 1.5, "KY-040: CLK/DT com pull-up no modulo; SW usa INPUT_PULLUP"),
         (241.3, 139.7, 1.5, "TTP223: saida ativa em nivel alto (padrao)"),
-        (248.92, 111.76, 1.5, "J7: reserva (IO5 e strapping: nao puxar p/ GND no boot)"),
     ],
 )
 
