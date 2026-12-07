@@ -44,6 +44,12 @@ LARGURA = {
 }
 SINAL = 0.8
 
+# Malha (plano) de GND no cobre: a rede nao e roteada antes; vira o preenchimento
+MALHA = {"base": "GND", "ihm": "GND"}
+MALHA_CLR = 0.5      # isolacao entre a malha e as outras redes (mm) = largura do corte da fresa
+MALHA_MIN = 0.5      # largura minima de cobre da malha (evita lascas finas)
+TERMICO_GAP, TERMICO_RAIO = 0.5, 0.8
+
 
 def mm(v):
     return pcbnew.FromMM(v)
@@ -61,6 +67,8 @@ class Placa:
         self.nets = {}
         self.larg = LARGURA.get(self.nome, {})
         self.njump = 0
+        self.malha_net = MALHA.get(self.nome) if os.environ.get("MALHA", "1") != "0" else None
+        self.zona = None
 
     # ------------------------------------------------------- montagem ---
     def net(self, nome):
@@ -232,10 +240,12 @@ class Placa:
         dn = dist[self.node_r, self.node_c]
         db = self.dborda[self.node_r, self.node_c]
         livre = (dn >= w / 2 + CLR) & (db >= w / 2 + EDGE)
-        jok = livre & (dn >= JUMPER_PAD / 2 + CLR) & (db >= JUMPER_PAD / 2 + EDGE) & ~self.corpo
         outro_top = (self.pads_top != nid) & (self.pads_top != -1)
         dt = ndimage.distance_transform_edt(~outro_top) * RES
-        self.topfree = dt[self.node_r, self.node_c] >= JUMPER_FIO / 2 + CLR
+        dtn = dt[self.node_r, self.node_c]
+        self.topfree = dtn >= JUMPER_FIO / 2 + CLR
+        jok = (livre & (dn >= JUMPER_PAD / 2 + CLR) & (db >= JUMPER_PAD / 2 + EDGE) & ~self.corpo
+               & (dtn >= JUMPER_PAD / 2 + CLR))
         return livre, jok
 
     def nos_da_rede(self, nid, livre):
@@ -363,6 +373,10 @@ class Placa:
             rs, cs = self.janela(x, y, JUMPER_PAD / 2 + 0.2)
             m = (self.X[rs, cs] - x) ** 2 + (self.Y[rs, cs] - y) ** 2 <= (JUMPER_PAD / 2) ** 2
             self.pads_top[rs, cs][m] = nid
+        # o fio tambem ocupa o lado de cima: outro jumper nao pode furar nem cruzar ali
+        cobre, self.cobre = self.cobre, self.pads_top
+        self.pinta_trilha(nid, xa, ya, xb, yb, JUMPER_FIO)
+        self.cobre = cobre
         t = pcbnew.PCB_TRACK(self.board)
         t.SetStart(vec(xa, ya))
         t.SetEnd(vec(xb, yb))
@@ -470,7 +484,9 @@ class Placa:
         self.prepara_raster()
 
     def roteia(self, ordem_inicial=None, tentativas=6):
-        nets = [n for n in self.netid if sum(1 for p in self.pads if p[0] == self.netid[n]) >= 2]
+        nets = [n for n in self.netid if sum(1 for p in self.pads if p[0] == self.netid[n]) >= 2
+                and n != self.malha_net]
+        ordem_inicial = [n for n in ordem_inicial or [] if n != self.malha_net] or None
         if ordem_inicial is None:
             def extensao(n):
                 ps = [p for p in self.pads if p[0] == self.netid[n]]
@@ -495,6 +511,76 @@ class Placa:
             ordem = falhas + [n for n in ordem if n not in falhas]
         return False
 
+    # ---------------------------------------------------------- malha ---
+    def enche_malha(self):
+        if self.zona is None:
+            x0, y0, x1, y1 = self.bx
+            z = pcbnew.ZONE(self.board)
+            z.SetLayer(pcbnew.B_Cu)
+            z.SetNetCode(self.nets[self.malha_net].GetNetCode())
+            ol = z.Outline()
+            ol.NewOutline()
+            for x, y in ((x0 + EDGE, y0 + EDGE), (x1 - EDGE, y0 + EDGE), (x1 - EDGE, y1 - EDGE), (x0 + EDGE, y1 - EDGE)):
+                ol.Append(mm(x), mm(y))
+            z.SetLocalClearance(mm(MALHA_CLR))
+            z.SetMinThickness(mm(MALHA_MIN))
+            z.SetThermalReliefGap(mm(TERMICO_GAP))
+            z.SetThermalReliefSpokeWidth(mm(TERMICO_RAIO))
+            z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+            z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+            self.board.Add(z)
+            self.zona = z
+        # O preenchimento falha (segfault) numa placa criada so na memoria:
+        # preenche uma copia salva em disco e usa o resultado dela.
+        self.copia = enche_arquivo(self.board, self.nome)
+
+    def pinta_malha(self):
+        """Coloca o cobre da malha preenchida no raster, para o roteador enxergar."""
+        from PIL import Image, ImageDraw
+        img = Image.new("1", (self.W, self.H), 0)
+        dr = ImageDraw.Draw(img)
+        polys = self.copia.Zones()[0].GetFilledPolysList(pcbnew.B_Cu)
+        conv = lambda ch: [((pcbnew.ToMM(ch.CPoint(k).x) - self.gx0) / RES, (pcbnew.ToMM(ch.CPoint(k).y) - self.gy0) / RES)
+                           for k in range(ch.PointCount())]
+        for i in range(polys.OutlineCount()):
+            dr.polygon(conv(polys.Outline(i)), fill=1)
+            for h in range(polys.HoleCount(i)):
+                dr.polygon(conv(polys.Hole(i, h)), fill=0)
+        m = np.array(img, bool)
+        nid = self.netid[self.malha_net]
+        self.cobre[m & (self.cobre == -1)] = nid
+
+    def faz_malha(self):
+        """Malha de GND + trilhas/jumpers so para os pads de GND que ficaram ilhados."""
+        if not self.malha_net:
+            return True
+        self.enche_malha()
+        self.pinta_malha()
+        nid = self.netid[self.malha_net]
+        ps = [p for p in self.pads if p[0] == nid]
+        # raiz = pad de GND mais ligado a malha (o do maior pedaco de cobre)
+        lab, _ = ndimage.label(self.cobre == nid)
+        tam = np.bincount(lab.ravel())
+        tam[0] = 0
+        grande = int(np.argmax(tam))
+        dentro = [p for p in ps if lab[int((p[2] - self.gy0) / RES), int((p[1] - self.gx0) / RES)] == grande]
+        r = (dentro or ps)[0]
+        self.raiz[nid] = (r[1], r[2])
+        ok = self.roteia_rede(self.malha_net, permitir_jumper=True)
+        if not ok:  # ligacoes que nao passam na largura cheia: tenta mais fino (a malha carrega a corrente)
+            print("    malha: tentando ligacoes de GND mais finas")
+            self.larg = dict(self.larg, **{self.malha_net: SINAL})
+            self.enche_malha()
+            self.pinta_malha()
+            ok = self.roteia_rede(self.malha_net, permitir_jumper=True)
+        self.enche_malha()
+        return ok
+
+    def desconectados(self):
+        b = self.copia if self.zona is not None else self.board
+        b.BuildConnectivity()
+        return b.GetConnectivity().GetUnconnectedCount(False)
+
     # ---------------------------------------------------------- saida ---
     def salva(self):
         d = os.path.join(HW, self.nome)
@@ -502,7 +588,22 @@ class Placa:
         ds = self.board.GetDesignSettings()
         ds.SetCopperLayerCount(2)
         pcbnew.SaveBoard(path, self.board)
+        if self.zona is not None:
+            b = pcbnew.LoadBoard(path)
+            b.BuildConnectivity()
+            pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+            pcbnew.SaveBoard(path, b)
         return path
+
+
+def enche_arquivo(board, nome):
+    import tempfile
+    tmp = os.path.join(tempfile.gettempdir(), f"malha_{nome}_{os.getpid()}.kicad_pcb")
+    pcbnew.SaveBoard(tmp, board)
+    b = pcbnew.LoadBoard(tmp)
+    b.BuildConnectivity()
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    return b
 
 
 def gera(nome, tentativas=5):
@@ -530,6 +631,9 @@ def gera(nome, tentativas=5):
             ordem = [n for n in p.netid if sum(1 for q in p.pads if q[0] == p.netid[n]) >= 2]
             random.Random(semente).shuffle(ordem)
         ok = p.roteia(ordem, tentativas=3)
+        if ok:
+            ok = p.faz_malha()
+            print(f"    malha: ok={ok} desconectados={p.desconectados()}")
         comp = sum(pcbnew.ToMM(t.GetLength()) for t in p.trilhas)
         nota = (0 if ok else 1, p.njump, comp)
         print(f"  semente {semente}: ok={ok} jumpers={p.njump} trilhas={comp:.0f} mm")

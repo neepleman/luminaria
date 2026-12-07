@@ -1,0 +1,3 @@
+(version 1)
+(rule "malha_gnd_1_raio"
+  (constraint min_resolved_spokes 1))

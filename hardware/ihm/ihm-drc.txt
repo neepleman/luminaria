@@ -1,87 +1,91 @@
 ** Drc report for /home/user/luminaria/hardware/gen/../ihm/ihm.kicad_pcb **
-** Created on 2026-12-07 16:46:56 **
+** Created on 2026-12-07 19:15:40 **
 
-** Found 25 DRC violations **
+** Found 26 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(115.4050 mm, 65.2100 mm): PCB Text 'W3' on F.Silkscreen
-    @(116.0400 mm, 65.6700 mm): Reference 'J2'
+    @(118.8975 mm, 111.5650 mm): PCB Text 'W4' on F.Silkscreen
+    @(120.0800 mm, 110.9600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(123.6600 mm, 128.8100 mm): Reference 'D1'
+    @(118.8975 mm, 111.5650 mm): PCB Text 'W4' on F.Silkscreen
+    @(119.3100 mm, 112.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
     @(122.3800 mm, 122.3900 mm): Circle on F.Silkscreen
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
-    Local override; Severity: warning
-    @(116.0400 mm, 68.0000 mm): Footprint J2
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
-    Local override; Severity: warning
-    @(89.3700 mm, 86.8300 mm): Footprint C4
-[lib_footprint_issues]: The current configuration does not include the library 'Button_Switch_THT'.
-    Local override; Severity: warning
-    @(60.1600 mm, 110.9600 mm): Footprint SW1
+    @(123.6600 mm, 128.8100 mm): Reference 'D1'
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
-    @(110.9600 mm, 110.9600 mm): Footprint R6
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
-    Local override; Severity: warning
-    @(114.4600 mm, 55.0800 mm): Footprint C1
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
-    Local override; Severity: warning
-    @(100.8000 mm, 122.3900 mm): Footprint J8
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
-    Local override; Severity: warning
-    @(116.0400 mm, 62.7000 mm): Footprint C2
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
-    Local override; Severity: warning
-    @(93.1800 mm, 122.3900 mm): Footprint J3
+    @(110.9600 mm, 105.8800 mm): Footprint R5
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
-    @(63.9700 mm, 71.0800 mm): Footprint R2
-[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
-    Local override; Severity: warning
-    @(126.2000 mm, 112.2300 mm): Footprint Q1
-[lib_footprint_issues]: The current configuration does not include the library 'Diode_THT'.
-    Local override; Severity: warning
-    @(118.5800 mm, 131.2800 mm): Footprint D1
-[lib_footprint_issues]: The current configuration does not include the library 'TerminalBlock_Phoenix'.
-    Local override; Severity: warning
-    @(56.3500 mm, 66.0000 mm): Footprint J1
+    @(63.9700 mm, 76.1600 mm): Footprint R3
 [lib_footprint_issues]: The current configuration does not include the library 'Buzzer_Beeper'.
     Local override; Severity: warning
     @(118.5800 mm, 122.3900 mm): Footprint BZ1
 [lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
     Local override; Severity: warning
     @(126.2000 mm, 100.8000 mm): Footprint J5
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
     Local override; Severity: warning
-    @(84.2900 mm, 80.4800 mm): Footprint R4
+    @(116.0400 mm, 68.0000 mm): Footprint J2
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
     Local override; Severity: warning
     @(85.5600 mm, 74.1300 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the library 'TerminalBlock_Phoenix'.
+    Local override; Severity: warning
+    @(56.3500 mm, 66.0000 mm): Footprint J1
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
     @(63.9700 mm, 81.2400 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(126.2000 mm, 112.2300 mm): Footprint Q1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(63.9700 mm, 71.0800 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(93.1800 mm, 122.3900 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(100.8000 mm, 122.3900 mm): Footprint J8
+[lib_footprint_issues]: The current configuration does not include the library 'Button_Switch_THT'.
+    Local override; Severity: warning
+    @(60.1600 mm, 110.9600 mm): Footprint SW1
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(89.3700 mm, 86.8300 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(114.4600 mm, 55.0800 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_THT'.
+    Local override; Severity: warning
+    @(118.5800 mm, 131.2800 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(84.2900 mm, 80.4800 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(110.9600 mm, 110.9600 mm): Footprint R6
 [lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
     Local override; Severity: warning
     @(114.7700 mm, 95.9400 mm): Footprint J4
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
     Local override; Severity: warning
-    @(63.9700 mm, 76.1600 mm): Footprint R3
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
-    Local override; Severity: warning
-    @(110.9600 mm, 105.8800 mm): Footprint R5
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(89.3700 mm, 86.8300 mm): Footprint C4
-    @(80.0000 mm, 68.0000 mm): Footprint U1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; Severity: error
-    @(80.0000 mm, 68.0000 mm): Footprint U1
-    @(84.2900 mm, 80.4800 mm): Footprint R4
+    @(116.0400 mm, 62.7000 mm): Footprint C2
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: error
     @(80.0000 mm, 68.0000 mm): Footprint U1
     @(85.5600 mm, 74.1300 mm): Footprint C3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(80.0000 mm, 68.0000 mm): Footprint U1
+    @(89.3700 mm, 86.8300 mm): Footprint C4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(80.0000 mm, 68.0000 mm): Footprint U1
+    @(84.2900 mm, 80.4800 mm): Footprint R4
 
 ** Found 0 unconnected pads **
 

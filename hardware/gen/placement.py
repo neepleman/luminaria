@@ -46,9 +46,9 @@ IHM = {
     "J1": (6.35, 16.0, 270),
     "R2": (13.97, 21.08, 0), "R3": (13.97, 26.16, 0), "R1": (13.97, 31.24, 0),
     "SW1": (10.16, 60.96, 0),
-    # desacoplamento no topo, entre o 3V3 (que contorna o DevKit por cima) e o GND_D
+    # desacoplamento no topo, entre o 3V3 (que contorna o DevKit por cima) e o GND
     "C1": (64.46, 5.08, 180), "C2": (66.04, 12.7, 180),
-    # sob o DevKit (componentes baixos), GND_D vindo do pino 26
+    # sob o DevKit (componentes baixos)
     "C3": (35.56, 24.13, 0), "R4": (34.29, 30.48, 0), "C4": (39.37, 36.83, 0),
     # embaixo: encoder e LDR
     "J3": (43.18, 72.39, 270), "J8": (50.8, 72.39, 270),

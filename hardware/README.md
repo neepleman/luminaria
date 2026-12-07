@@ -1,10 +1,10 @@
 # Hardware da Luminária
 
-Duas placas de face simples (cobre só embaixo), ligadas por um cabo de 8 vias:
+Duas placas de face simples (cobre só embaixo, com malha de GND), ligadas por um cabo de 8 vias:
 
 | Placa | Onde fica | Tamanho | Jumpers | O que tem |
 |---|---|---|---|---|
-| `base/` | Caixa das baterias | 115,7 × 72,0 mm | 9 | Fusível, chave geral, entradas dos carregadores (solar e USB-C), drivers PWM das fitas (quente/frio, IRF3205), step-down 3,3 V, leitura da bateria e detecção dos carregadores |
+| `base/` | Caixa das baterias | 115,7 × 72,0 mm | 7 | Fusível, chave geral, entradas dos carregadores (solar e USB-C), drivers PWM das fitas (quente/frio, IRF3205), step-down 3,3 V, leitura da bateria e detecção dos carregadores |
 | `ihm/` | Altura do operador | 83,2 × 84,2 mm | 4 | ESP32 DevKitC 38 pinos, display IPS 240x240 ST7789 (SPI), KY-040, 2× TTP223, LDR, buzzer passivo, botão interno |
 
 ![base](base/base-3d-iso.png)
@@ -29,12 +29,13 @@ Duas placas de face simples (cobre só embaixo), ligadas por um cabo de 8 vias:
 
 1. Abra `*-B_Cu.gbl`, `*-Edge_Cuts.gm1` e `*.drl`.
 2. Como o cobre é do lado de baixo, espelhe os três no eixo X (*Tool → Double-Sided PCB* ou *Mirror*) em torno do mesmo ponto antes de gerar o G-code, ou siga o fluxo que você já usa para face de baixo.
-3. Trilhas de sinal têm 0,8 mm; as de potência, de 1,5 a 2,5 mm. A folga mínima entre cobres é 0,4 mm: uma fresa V de 0,2–0,3 mm resolve.
-4. Os furos dos jumpers são de 0,9 mm. Os pads dos componentes seguem a biblioteca do KiCad.
+3. O cobre tem **malha de GND**: use *Isolation Routing* no `B_Cu`. Uma passada basta. A malha fica 0,5 mm afastada das outras trilhas, e entre trilhas a folga mínima é 0,4 mm, então uma fresa V de 0,2 a 0,3 mm resolve. Áreas brancas no `*-trilhas.png` são cobre solto (sem ligação). Na isolação elas ficam como cobre isolado, sem problema.
+4. Trilhas de sinal têm 0,8 mm; as de potência, de 1,5 a 2,5 mm. Os pads de GND ligam na malha por alívio térmico (raios de 0,8 mm), para facilitar a solda.
+5. Os furos dos jumpers são de 0,9 mm. Os pads dos componentes seguem a biblioteca do KiCad.
 
 ### Jumpers
 
-Os jumpers (W1, W2…) são fios por cima da placa, ligando duas ilhas de cobre. O mapa está em `*-montagem.pdf` e em `F_Cu`. Use fio rígido de cobre de 0,8 mm (AWG 20): ele passa no furo de 0,9 mm e aguenta a corrente dos que estão em rede de potência (na base: `VBAT_SW`, `GND` e `LED_F-`).
+Os jumpers (W1, W2…) são fios por cima da placa, ligando duas ilhas de cobre. O mapa está em `*-montagem.pdf` e em `F_Cu`. Use fio rígido de cobre de 0,8 mm (AWG 20): ele passa no furo de 0,9 mm e aguenta a corrente dos que estão em GND (na base, quatro jumpers ligam partes da malha).
 
 ## Base
 
@@ -81,8 +82,6 @@ Os jumpers (W1, W2…) são fios por cima da placa, ligando duas ilhas de cobre.
 
 O SPI do display vai pela matriz de GPIO (`SPI.begin(23 /*SCK*/, -1, 22 /*MOSI*/)`), sem CS (módulo 240x240 sem pino CS: use SPI modo 3).
 
-`GND_D` é o GND dos pinos do lado direito do DevKit (pinos 20 e 26). O próprio DevKit une esses pinos ao GND do lado esquerdo, e isso evitou jumpers na placa. **Por isso a IHM só funciona com o DevKit encaixado.**
-
 ## Notas para a programação
 
 - PWM dos LEDs em 1 kHz, 10 bits, com correção de gama (o IRF3205 tem carga de gate alta; não subir a frequência).
@@ -102,7 +101,7 @@ python3 gen_lib.py        # símbolo e footprint do DevKit
 python3 gen_sch.py        # esquemáticos
 python3 check_netlist.py  # confere se a netlist do KiCad bate com design.py
 python3 gen_pcb.py base   # posiciona e roteia (face simples + jumpers); leva alguns minutos
-python3 junta_vias.py ../base/base.kicad_pcb
+python3 junta_vias.py ../base/base.kicad_pcb   # une vias de jumper encostadas
 python3 verifica_pcb.py base   # DRC
 ./exporta.sh base         # Gerber, Excellon, STEP e PDFs
 ```
