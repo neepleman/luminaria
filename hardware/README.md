@@ -19,7 +19,8 @@ Duas placas de face simples (cobre só embaixo, com malha de GND), ligadas por u
 | `fabricacao/*.drl` | Furos (Excellon, mm, formato decimal) |
 | `fabricacao/*-F_Cu.gtl` | Mapa dos jumpers (fios por cima da placa). **Não fresar** |
 | `fabricacao/*-F_Silkscreen.gto` | Serigrafia (referência para a montagem) |
-| `*-montagem.pdf` | Vista de cima: posição dos componentes e dos jumpers (W1, W2…) |
+| `*-guia-de-montagem.pdf` | **Montagem por etapas**: o que soldar em cada etapa e o teste a fazer antes de seguir |
+| `*-montagem.pdf` | Vista de cima em tamanho real (1:1), preto e branco: posição dos componentes e dos jumpers (W1, W2…) |
 | `*-cobre-vista-de-baixo.pdf` | Cobre espelhado, como se vê a placa virada |
 | `*-trilhas.png`, `*-3d-*.png` | Imagens de conferência |
 | `*.step` | Modelo 3D (abre no FreeCAD, Fusion etc.) |
@@ -104,6 +105,7 @@ python3 gen_pcb.py base   # posiciona e roteia (face simples + jumpers); leva al
 python3 junta_vias.py ../base/base.kicad_pcb   # une vias de jumper encostadas
 python3 verifica_pcb.py base   # DRC
 ./exporta.sh base         # Gerber, Excellon, STEP e PDFs
+python3 guia_montagem.py base && node imprime_pdf.js ../base/base-guia-de-montagem.html ../base/base-guia-de-montagem.pdf
 ```
 
 Não edite os `.kicad_sch` à mão sem também atualizar `design.py`, senão a próxima geração apaga a edição. Os modelos 3D usados estão em `lib/3d`.

@@ -19,8 +19,8 @@ for nome in "${@:-base ihm}"; do
     # 3D
     kicad-cli pcb export step --force -o "$n/$n.step" "$pcb" >/dev/null 2>&1 || true
     # PDF de montagem (vista de cima: serigrafia + contorno) e do cobre (vista de baixo)
-    kicad-cli pcb export pdf --layers F.SilkS,F.Cu,Edge.Cuts -o "$n/$n-montagem.pdf" "$pcb" >/dev/null
-    kicad-cli pcb export pdf --layers B.Cu,Edge.Cuts --mirror -o "$n/$n-cobre-vista-de-baixo.pdf" "$pcb" >/dev/null
+    kicad-cli pcb export pdf --black-and-white --layers F.SilkS,F.Cu,Edge.Cuts -o "$n/$n-montagem.pdf" "$pcb" >/dev/null
+    kicad-cli pcb export pdf --black-and-white --layers B.Cu,Edge.Cuts --mirror -o "$n/$n-cobre-vista-de-baixo.pdf" "$pcb" >/dev/null
     echo "$n: $(ls "$out" | tr '\n' ' ')"
   done
 done
