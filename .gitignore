@@ -2,3 +2,5 @@ __pycache__/
 *-backups/
 *.kicad_prl
 fp-info-cache
+.pio/
+.vscode/
