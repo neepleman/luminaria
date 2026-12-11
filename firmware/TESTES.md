@@ -141,6 +141,8 @@ Se algo falhar nesta fase:
 
 Condições: a fase 1 e a fase 2 aprovadas. Ligue o cabo entre J9 e J1, primeiro **sem o USB**.
 
+**Antes de ligar o cabo:** faça o teste do cabo sem energia de `hardware/CABOS.md` (continuidade das 16 vias e isolação do +12V contra GND, +3V3 e sinais). Um +12V encostado numa via de sinal queima o ESP32 na hora.
+
 | # | Passo | Esperado |
 |---|---|---|
 | 3.1 | Chave geral ligada | a IHM liga pela base (bips e "BANCADA"); as fitas **não piscam** ao ligar |

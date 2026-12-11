@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="720" viewBox="0 0 1480 720" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">
+<rect width="1480" height="720" fill="#fff"/>
+<text x="20" y="34" font-size="22" font-weight="bold">Cabeamento: base → IHM → fitas (manga 16×20 AWG + 2× PP 2×0,5 mm²)</text>
+<rect x="20" y="60" width="230" height="562" fill="none" stroke="#000" stroke-width="2"/>
+<text x="35" y="587" font-weight="bold">BASE (no chão)</text>
+<text x="35" y="605" font-size="12">step-down 3,3 V e XL4016 12 V</text>
+<rect x="180" y="76" width="70" height="224" fill="#eee" stroke="#000"/>
+<text x="130" y="94" font-weight="bold">J9</text>
+<text x="186" y="95" font-size="12">1</text>
+<text x="186" y="123" font-size="12">2</text>
+<text x="186" y="151" font-size="12">3</text>
+<text x="186" y="179" font-size="12">4</text>
+<text x="186" y="207" font-size="12">5</text>
+<text x="186" y="235" font-size="12">6</text>
+<text x="186" y="263" font-size="12">7</text>
+<text x="186" y="291" font-size="12">8</text>
+<rect x="180" y="340" width="70" height="186.0" fill="#eee" stroke="#000"/>
+<text x="120" y="362" font-weight="bold">J8</text>
+<text x="186" y="363" font-size="12">1 +12V</text>
+<text x="186" y="431.0" font-size="12">2 F−</text>
+<text x="186" y="513.0" font-size="12">3 Q−</text>
+<text x="258" y="314" font-size="11">rabicho 1,5 mm²</text>
+<text x="258" y="572" font-size="12">ponteiras 1,0 mm² (2 vias) em J8.2 e J8.3</text>
+<line x1="250" y1="90" x2="820" y2="90" stroke="#b00000" stroke-width="2.5"/>
+<line x1="250" y1="118" x2="820" y2="118" stroke="#2a7a2a" stroke-width="2.5"/>
+<line x1="250" y1="146" x2="820" y2="146" stroke="#2a7a2a" stroke-width="2.5"/>
+<line x1="250" y1="174" x2="820" y2="174" stroke="#2a7a2a" stroke-width="2.5"/>
+<line x1="250" y1="202" x2="820" y2="202" stroke="#7a3fa0" stroke-width="2.5"/>
+<line x1="250" y1="230" x2="820" y2="230" stroke="#7a3fa0" stroke-width="2.5"/>
+<line x1="250" y1="258" x2="820" y2="258" stroke="#000000" stroke-width="2.5"/>
+<line x1="250" y1="286" x2="820" y2="286" stroke="#000000" stroke-width="2.5"/>
+<line x1="250" y1="358" x2="290" y2="358" stroke="#e00000" stroke-width="6"/>
+<line x1="290" y1="358" x2="380" y2="326" stroke="#e00000" stroke-width="2.5"/>
+<circle cx="290" cy="358" r="4" fill="#e00000"/>
+<line x1="380" y1="326" x2="960" y2="326" stroke="#e00000" stroke-width="2.5"/>
+<line x1="250" y1="358" x2="290" y2="358" stroke="#e00000" stroke-width="6"/>
+<line x1="290" y1="358" x2="380" y2="354" stroke="#e00000" stroke-width="2.5"/>
+<circle cx="290" cy="358" r="4" fill="#e00000"/>
+<line x1="380" y1="354" x2="960" y2="354" stroke="#e00000" stroke-width="2.5"/>
+<line x1="250" y1="426.0" x2="290" y2="426.0" stroke="#0050d0" stroke-width="4"/>
+<line x1="290" y1="426.0" x2="380" y2="382" stroke="#0050d0" stroke-width="2.5"/>
+<circle cx="290" cy="426.0" r="4" fill="#0050d0"/>
+<line x1="380" y1="382" x2="960" y2="382" stroke="#0050d0" stroke-width="2.5"/>
+<line x1="250" y1="426.0" x2="290" y2="426.0" stroke="#0050d0" stroke-width="4"/>
+<line x1="290" y1="426.0" x2="380" y2="410" stroke="#0050d0" stroke-width="2.5"/>
+<circle cx="290" cy="426.0" r="4" fill="#0050d0"/>
+<line x1="380" y1="410" x2="960" y2="410" stroke="#0050d0" stroke-width="2.5"/>
+<line x1="250" y1="358" x2="290" y2="358" stroke="#e00000" stroke-width="6"/>
+<line x1="290" y1="358" x2="380" y2="438" stroke="#e00000" stroke-width="2.5"/>
+<circle cx="290" cy="358" r="4" fill="#e00000"/>
+<line x1="380" y1="438" x2="960" y2="438" stroke="#e00000" stroke-width="2.5"/>
+<line x1="250" y1="358" x2="290" y2="358" stroke="#e00000" stroke-width="6"/>
+<line x1="290" y1="358" x2="380" y2="466" stroke="#e00000" stroke-width="2.5"/>
+<circle cx="290" cy="358" r="4" fill="#e00000"/>
+<line x1="380" y1="466" x2="960" y2="466" stroke="#e00000" stroke-width="2.5"/>
+<line x1="250" y1="508.0" x2="290" y2="508.0" stroke="#d06000" stroke-width="4"/>
+<line x1="290" y1="508.0" x2="380" y2="494" stroke="#d06000" stroke-width="2.5"/>
+<circle cx="290" cy="508.0" r="4" fill="#d06000"/>
+<line x1="380" y1="494" x2="960" y2="494" stroke="#d06000" stroke-width="2.5"/>
+<line x1="250" y1="508.0" x2="290" y2="508.0" stroke="#d06000" stroke-width="4"/>
+<line x1="290" y1="508.0" x2="380" y2="522" stroke="#d06000" stroke-width="2.5"/>
+<circle cx="290" cy="508.0" r="4" fill="#d06000"/>
+<line x1="380" y1="522" x2="960" y2="522" stroke="#d06000" stroke-width="2.5"/>
+<rect x="420" y="74" width="340" height="464" rx="16" fill="#888" fill-opacity="0.18" stroke="#555" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="430" y="66" font-weight="bold">manga 16 × 20 AWG, Ø 10 mm, dentro do tripé</text>
+<rect x="450" y="81" width="135" height="18" fill="#fff" stroke="#b00000"/>
+<text x="456" y="95" font-size="12">via  1  +3V3</text>
+<rect x="600" y="81" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="95" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="109" width="135" height="18" fill="#fff" stroke="#2a7a2a"/>
+<text x="456" y="123" font-size="12">via  2  USB_DET</text>
+<rect x="600" y="109" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="123" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="137" width="135" height="18" fill="#fff" stroke="#2a7a2a"/>
+<text x="456" y="151" font-size="12">via  3  SOLAR_DET</text>
+<rect x="600" y="137" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="151" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="165" width="135" height="18" fill="#fff" stroke="#2a7a2a"/>
+<text x="456" y="179" font-size="12">via  4  VBAT_SENSE</text>
+<rect x="600" y="165" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="179" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="193" width="135" height="18" fill="#fff" stroke="#7a3fa0"/>
+<text x="456" y="207" font-size="12">via  5  PWM_Q</text>
+<rect x="600" y="193" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="207" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="221" width="135" height="18" fill="#fff" stroke="#7a3fa0"/>
+<text x="456" y="235" font-size="12">via  6  PWM_F</text>
+<rect x="600" y="221" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="235" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="249" width="135" height="18" fill="#fff" stroke="#000000"/>
+<text x="456" y="263" font-size="12">via  7  GND</text>
+<rect x="600" y="249" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="263" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="277" width="135" height="18" fill="#fff" stroke="#000000"/>
+<text x="456" y="291" font-size="12">via  8  GND</text>
+<rect x="600" y="277" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="291" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="317" width="135" height="18" fill="#fff" stroke="#e00000"/>
+<text x="456" y="331" font-size="12">via  9  +12V</text>
+<rect x="600" y="317" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="331" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="345" width="135" height="18" fill="#fff" stroke="#e00000"/>
+<text x="456" y="359" font-size="12">via 10  +12V</text>
+<rect x="600" y="345" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="359" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="373" width="135" height="18" fill="#fff" stroke="#0050d0"/>
+<text x="456" y="387" font-size="12">via 11  LED_F-</text>
+<rect x="600" y="373" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="387" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="401" width="135" height="18" fill="#fff" stroke="#0050d0"/>
+<text x="456" y="415" font-size="12">via 12  LED_F-</text>
+<rect x="600" y="401" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="415" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="429" width="135" height="18" fill="#fff" stroke="#e00000"/>
+<text x="456" y="443" font-size="12">via 13  +12V</text>
+<rect x="600" y="429" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="443" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="457" width="135" height="18" fill="#fff" stroke="#e00000"/>
+<text x="456" y="471" font-size="12">via 14  +12V</text>
+<rect x="600" y="457" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="471" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="485" width="135" height="18" fill="#fff" stroke="#d06000"/>
+<text x="456" y="499" font-size="12">via 15  LED_Q-</text>
+<rect x="600" y="485" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="499" font-size="11" fill="#666">cor: ________</text>
+<rect x="450" y="513" width="135" height="18" fill="#fff" stroke="#d06000"/>
+<text x="456" y="527" font-size="12">via 16  LED_Q-</text>
+<rect x="600" y="513" width="120" height="18" fill="#fff" stroke="#999"/>
+<text x="606" y="527" font-size="11" fill="#666">cor: ________</text>
+<rect x="820" y="76" width="70" height="224" fill="#eee" stroke="#000"/>
+<text x="828" y="95" font-size="12">1</text>
+<text x="828" y="123" font-size="12">2</text>
+<text x="828" y="151" font-size="12">3</text>
+<text x="828" y="179" font-size="12">4</text>
+<text x="828" y="207" font-size="12">5</text>
+<text x="828" y="235" font-size="12">6</text>
+<text x="828" y="263" font-size="12">7</text>
+<text x="828" y="291" font-size="12">8</text>
+<text x="900" y="95" font-weight="bold">J1</text>
+<rect x="810" y="60" width="210" height="256" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="940" y="276" width="345" height="266" fill="none" stroke="#000" stroke-dasharray="4 4"/>
+<text x="948" y="558" font-size="12">na altura da IHM: a capa do manga termina aqui</text>
+<text x="910" y="146" font-weight="bold">IHM</text>
+<text x="910" y="164" font-size="12">(altura do</text>
+<text x="910" y="180" font-size="12">operador)</text>
+<line x1="960" y1="326" x2="985" y2="340.0" stroke="#e00000" stroke-width="2.5"/>
+<line x1="960" y1="354" x2="985" y2="340.0" stroke="#e00000" stroke-width="2.5"/>
+<rect x="982" y="332.0" width="34" height="16" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="1016" y1="340.0" x2="1050" y2="360" stroke="#e00000" stroke-width="4"/>
+<line x1="1050" y1="360" x2="1300" y2="360" stroke="#e00000" stroke-width="4"/>
+<line x1="960" y1="382" x2="985" y2="396.0" stroke="#0050d0" stroke-width="2.5"/>
+<line x1="960" y1="410" x2="985" y2="396.0" stroke="#0050d0" stroke-width="2.5"/>
+<rect x="982" y="388.0" width="34" height="16" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="1016" y1="396.0" x2="1050" y2="404" stroke="#0050d0" stroke-width="4"/>
+<line x1="1050" y1="404" x2="1300" y2="404" stroke="#0050d0" stroke-width="4"/>
+<line x1="960" y1="438" x2="985" y2="452.0" stroke="#e00000" stroke-width="2.5"/>
+<line x1="960" y1="466" x2="985" y2="452.0" stroke="#e00000" stroke-width="2.5"/>
+<rect x="982" y="444.0" width="34" height="16" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="1016" y1="452.0" x2="1050" y2="472" stroke="#e00000" stroke-width="4"/>
+<line x1="1050" y1="472" x2="1300" y2="472" stroke="#e00000" stroke-width="4"/>
+<line x1="960" y1="494" x2="985" y2="508.0" stroke="#d06000" stroke-width="2.5"/>
+<line x1="960" y1="522" x2="985" y2="508.0" stroke="#d06000" stroke-width="2.5"/>
+<rect x="982" y="500.0" width="34" height="16" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="1016" y1="508.0" x2="1050" y2="516" stroke="#d06000" stroke-width="4"/>
+<line x1="1050" y1="516" x2="1300" y2="516" stroke="#d06000" stroke-width="4"/>
+<text x="1035" y="294" font-size="12">emendas soldadas + termorretrátil</text>
+<text x="1035" y="309" font-size="12">(escalonadas, 2 vias → 1 condutor)</text>
+<rect x="1070" y="348" width="150" height="68" rx="10" fill="#000" fill-opacity="0.08" stroke="#000" stroke-width="1.5"/>
+<text x="1072" y="342" font-size="12" font-weight="bold">PP A 2×0,5 mm² · FRIO</text>
+<rect x="1070" y="460" width="150" height="68" rx="10" fill="#000" fill-opacity="0.08" stroke="#000" stroke-width="1.5"/>
+<text x="1072" y="454" font-size="12" font-weight="bold">PP B 2×0,5 mm² · QUENTE</text>
+<rect x="1300" y="330" width="130" height="216" fill="#fff6d0" stroke="#000" stroke-width="2"/>
+<text x="1308" y="320" font-weight="bold">FITA CCT (topo)</text>
+<circle cx="1300" cy="360" r="5" fill="#000"/>
+<text x="1310" y="365" font-size="12">V+ (12 V)</text>
+<circle cx="1300" cy="404" r="5" fill="#000"/>
+<text x="1310" y="409" font-size="12">C / CW (frio)</text>
+<circle cx="1300" cy="472" r="5" fill="#000"/>
+<text x="1310" y="477" font-size="12">V+ (12 V)</text>
+<circle cx="1300" cy="516" r="5" fill="#000"/>
+<text x="1310" y="521" font-size="12">W / WW (quente)</text>
+<text x="1310" y="564" font-size="11">os dois V+ no mesmo pad</text>
+<line x1="20" y1="670" x2="50" y2="670" stroke="#e00000" stroke-width="4"/>
+<text x="56" y="675" font-size="13">+12V (4 vias)</text>
+<line x1="174" y1="670" x2="204" y2="670" stroke="#0050d0" stroke-width="4"/>
+<text x="210" y="675" font-size="13">LED_F− frio (2 vias)</text>
+<line x1="384" y1="670" x2="414" y2="670" stroke="#d06000" stroke-width="4"/>
+<text x="420" y="675" font-size="13">LED_Q− quente (2 vias)</text>
+<line x1="610" y1="670" x2="640" y2="670" stroke="#b00000" stroke-width="4"/>
+<text x="646" y="675" font-size="13">+3V3</text>
+<line x1="692" y1="670" x2="722" y2="670" stroke="#000000" stroke-width="4"/>
+<text x="728" y="675" font-size="13">GND</text>
+<line x1="766" y1="670" x2="796" y2="670" stroke="#2a7a2a" stroke-width="4"/>
+<text x="802" y="675" font-size="13">medidas (analógicas)</text>
+<line x1="976" y1="670" x2="1006" y2="670" stroke="#7a3fa0" stroke-width="4"/>
+<text x="1012" y="675" font-size="13">PWM</text>
+<text x="20" y="702" font-size="13">Nunca ligue LED_F−/LED_Q− ao GND (vias 7 e 8) nem leve +12 V para a IHM: cada PP leva a ida (+12 V) e a volta do seu canal juntas.</text>
+</svg>

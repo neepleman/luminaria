@@ -1,6 +1,6 @@
 # Hardware da Luminária
 
-Duas placas de face simples (cobre só embaixo, com malha de GND), ligadas por um cabo de 8 vias:
+Duas placas de face simples (cobre só embaixo, com malha de GND), ligadas por um cabo manga 16 × 20 AWG. As vias 1 a 8 levam os sinais da IHM; as vias 9 a 16 levam a potência das fitas e, na altura da IHM, são emendadas em dois PP 2 × 0,5 mm². Detalhes em [CABOS.md](CABOS.md).
 
 | Placa | Onde fica | Tamanho | Jumpers | O que tem |
 |---|---|---|---|---|
@@ -49,12 +49,14 @@ Os jumpers (W1, W2…) são fios por cima da placa, ligando duas ilhas de cobre.
 | J3 `CHAVE_GERAL` | Chave liga/desliga (corta o consumo; a carga continua com a chave desligada) |
 | J4 / J5 | Entrada e saída do XL4016 (12 V das fitas) |
 | J6 | Step-down de 3,3 V (XL4005): entrada `VBAT_SW`, saída `+3V3` |
-| J8 `FITA_CCT` | Fita: +12 V, frio −, quente − |
-| J9 | Cabo para a IHM |
+| J8 `FITA_CCT` | Fita (pelas vias 9 a 16 do manga): +12 V, frio −, quente − |
+| J9 | Cabo para a IHM (vias 1 a 8 do manga) |
 
 **Carga (sem controlador dedicado):** cada XL4005 é ajustado em CC/CV, com **16,8 V** e corrente de **2 a 3 A**, ANTES de ser ligado à bateria. Os diodos D2/D3 (SR560, Schottky) impedem que a bateria alimente o step-down de volta e que um carregador alimente o outro. O BMS continua sendo a proteção final contra sobrecarga.
 
 ## Cabo entre as placas (J9 na base, J1 na IHM)
+
+Vias 1 a 8 do manga, ligação 1:1. O mapa completo das 16 vias, as emendas e o teste do cabo estão em [CABOS.md](CABOS.md).
 
 | Pino | Sinal |
 |---|---|
@@ -102,6 +104,7 @@ python3 gen_lib.py        # símbolo e footprint do DevKit
 python3 gen_sch.py        # esquemáticos
 python3 check_netlist.py  # confere se a netlist do KiCad bate com design.py
 python3 gen_pcb.py base   # posiciona e roteia (face simples + jumpers); leva alguns minutos
+python3 cabos.py          # diagrama do cabeamento (../cabos.svg)
 python3 junta_vias.py ../base/base.kicad_pcb   # une vias de jumper encostadas
 python3 verifica_pcb.py base   # DRC
 ./exporta.sh base         # Gerber, Excellon, STEP e PDFs
